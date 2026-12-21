@@ -351,7 +351,7 @@
           يا رب السنة الجديدة تكون مليانة فرحة وراحة لقلبك
         </p>
         <div class="divider"></div>
-        <p>سنة جديدة، وأمنياتي ليكي كتير وحلوة قد طيبة قلبك ✨</p>
+        <p>سنة جديدة، وأمنياتي ليكي كتير وحلوة يا حبيبة قلبي ✨</p>
       </section>
 
       <section id="date">
@@ -362,7 +362,7 @@
           <div class="divider"></div>
           <p>
             اليوم ده مش يوم عادي بالنسبالي؛ ده اليوم اللي خدت فيه خطوة
-            وقلتلك على إحساسي، وعشان كده هيفضل تاريخ مميز في ذاكرتي ❤️
+            وقولتلك على إحساسي، وعشان كده هفضل فاكره❤️
           </p>
         </div>
       </section>
@@ -421,10 +421,7 @@
     </main>
 
     <!-- الأغنية -->
-    <div class="music">
-      <span>🎵 أغنيتنا</span>
-      <button id="musicToggle" type="button">تشغيل الأغنية</button>
-    </div>
+    
 
     <audio id="song" preload="auto" loop>
       <source src="05._Hobboh_Ganna.mp3" type="audio/mpeg">
@@ -566,27 +563,13 @@
 
       // محاولة تشغيل الأغنية
       try {
-        await song.play();
-        musicToggle.textContent = "إيقاف مؤقت";
-      } catch (e) {
-        musicToggle.textContent = "تشغيل الأغنية";
-      }
-    });
-
-    // زر تشغيل وإيقاف الأغنية
-    musicToggle.addEventListener("click", async () => {
-      if (song.paused) {
-        try {
-          await song.play();
-          musicToggle.textContent = "إيقاف مؤقت";
-        } catch (e) {
-          musicToggle.textContent = "حاول التشغيل تاني";
-        }
-      } else {
-        song.pause();
-        musicToggle.textContent = "تشغيل الأغنية";
-      }
-    });
+  song.muted = false;
+  song.volume = 1;
+  await song.play();
+} catch (e) {
+  console.log("تعذر تشغيل الأغنية:", e);
+}
+});
 
   </script>
 
