@@ -185,7 +185,16 @@
     <audio id="song" preload="auto" loop>
       <source src="our-song.mp3" type="audio/mpeg">
     </audio>
-    <footer>Made with love, just for you <span class="heart">♥</span></footer>
+    <footer style="text-align:center; padding:30px 20px 90px; color:#ffe0eb; line-height:2.2;">
+  <h3 style="color:#f4d39a;">دعوة من قلبي يا قلبي ❤️</h3>
+  <p style="max-width:650px; margin:auto;">
+    اللهم في هذه السنة الجديدة، احفظها بعينك التي لا تنام،
+    وأسعد قلبها، وحقق لها ما تتمنى، واكتب لها الخير في كل خطوة،
+    وابعد عنها كل حزن وتعب، واجعل أيامها مليئة بالفرح والطمأنينة.
+    اللهم إني أستودعك قلبًا أحبه، فاحفظه من كل سوء. ❤️
+  </p>
+  <div style="margin-top:20px;">Made with love ♥</div>
+    </footer>
   </div>
 
   <script>
@@ -210,6 +219,7 @@
       error.textContent = "";
       gate.classList.add("hidden");
       site.classList.remove("hidden");
+      startFireworks();
       window.scrollTo(0, 0);
       try {
         await song.play();
