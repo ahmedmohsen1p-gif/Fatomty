@@ -246,24 +246,6 @@
       margin-top: 25px;
     }
 
-    .music {
-      position: fixed;
-      z-index: 8;
-      bottom: 14px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(25,9,20,.9);
-      border: 1px solid rgba(255,118,170,.45);
-      color: #ffd9e7;
-      font-size: 13px;
-    }
-
-    .music button { padding: 8px 12px; font-size: 13px; }
-
     footer {
       text-align: center;
       padding: 30px 20px 90px;
@@ -294,12 +276,6 @@
 
       .gallery figure:nth-child(2) { transform: rotate(2deg); }
       section { padding: 56px 0; }
-
-      .music {
-        left: 50%;
-        transform: translateX(-50%);
-        width: max-content;
-      }
     }
   </style>
 </head>
@@ -321,6 +297,7 @@
           placeholder="كلمة السر..."
           autocomplete="off"
           aria-label="كلمة السر"
+          required
         >
         <button type="submit">افتحي هديتك ❤️</button>
       </form>
@@ -421,10 +398,8 @@
     </main>
 
     <!-- الأغنية -->
-    
-
     <audio id="song" preload="auto" loop>
-      <source src="05._Hobboh_Ganna.mp3" type="audio/mpeg">
+      <source src="our-song.mp3" type="audio/mpeg">
     </audio>
 
     <!-- الدعاء -->
@@ -453,7 +428,6 @@
     const input = document.getElementById("password");
     const error = document.getElementById("error");
     const song = document.getElementById("song");
-    const musicToggle = document.getElementById("musicToggle");
 
     // الألعاب النارية
     const canvas = document.getElementById("fireworks");
@@ -561,16 +535,15 @@
       // تشغيل الألعاب النارية
       startFireworks();
 
-      // محاولة تشغيل الأغنية
-      try {
-  song.muted = false;
-  song.volume = 1;
-  await song.play();
-} catch (e) {
-  console.log("تعذر تشغيل الأغنية:", e);
-}
-});
+      // تشغيل الأغنية تلقائيًا
+      song.volume = 1;
 
+      try {
+        await song.play();
+      } catch (e) {
+        console.log("تعذر تشغيل الأغنية:", e);
+      }
+    });
   </script>
 
 </body>
