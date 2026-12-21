@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#190914">
   <title>To My Fatomty ❤️</title>
+
   <style>
     :root {
       --pink: #ff76aa;
@@ -13,125 +15,325 @@
       --cream: #fff0f5;
       --night: #190914;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
-      margin: 0; color: var(--cream);
+      margin: 0;
+      color: var(--cream);
       font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(119, 35, 81, .36), transparent 55%),
-        radial-gradient(circle at 10% 80%, rgba(255, 95, 150, .10), transparent 28%),
+        radial-gradient(ellipse at 50% 0%, rgba(119,35,81,.36), transparent 55%),
+        radial-gradient(circle at 10% 80%, rgba(255,95,150,.10), transparent 28%),
         linear-gradient(160deg, #100811, #26101f 55%, #100811);
-      min-height: 100vh; overflow-x: hidden;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
+
     body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .28;
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
       background-image: radial-gradient(#fff 1px, transparent 1px);
       background-size: 48px 48px;
       mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
+
     .hidden { display: none !important; }
+
     .gate {
-      min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      background: radial-gradient(ellipse at center, rgba(92, 25, 60, .45), transparent 65%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at center, rgba(92,25,60,.45), transparent 65%);
     }
+
     .gate-card {
-      width: min(100%, 460px); text-align: center; padding: 38px 26px;
-      border: 1px solid rgba(255, 118, 170, .65); border-radius: 28px;
-      background: rgba(20, 7, 17, .84); box-shadow: 0 0 55px rgba(255, 65, 135, .18);
+      width: min(100%, 460px);
+      text-align: center;
+      padding: 38px 26px;
+      border: 1px solid rgba(255,118,170,.65);
+      border-radius: 28px;
+      background: rgba(20,7,17,.84);
+      box-shadow: 0 0 55px rgba(255,65,135,.18);
       backdrop-filter: blur(12px);
     }
+
     .lock { font-size: 48px; margin-bottom: 12px; }
+
     h1, h2, p { margin-top: 0; }
+
     .script {
-      color: var(--pink); font-family: Georgia, serif; font-style: italic;
-      letter-spacing: .5px; text-shadow: 0 0 20px rgba(255, 118, 170, .35);
+      color: var(--pink);
+      font-family: Georgia, serif;
+      font-style: italic;
+      letter-spacing: .5px;
+      text-shadow: 0 0 20px rgba(255,118,170,.35);
     }
-    .gate h1 { font-size: clamp(27px, 6vw, 38px); margin-bottom: 12px; }
+
+    .gate h1 { font-size: clamp(27px,6vw,38px); margin-bottom: 12px; }
     .gate p { color: #f4cbdc; line-height: 1.9; }
+
     input {
-      width: 100%; border: 1px solid var(--pink); outline: none; border-radius: 15px;
-      background: #2a1423; color: white; padding: 16px; text-align: center;
-      font-size: 18px; margin: 10px 0 14px;
+      width: 100%;
+      border: 1px solid var(--pink);
+      outline: none;
+      border-radius: 15px;
+      background: #2a1423;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 18px;
+      margin: 10px 0 14px;
     }
+
     button {
-      border: 0; border-radius: 999px; padding: 14px 30px; cursor: pointer;
-      color: #2a0c1b; font-weight: bold; font-size: 17px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 30px;
+      cursor: pointer;
+      color: #2a0c1b;
+      font-weight: bold;
+      font-size: 17px;
       background: linear-gradient(120deg, #ff9fc2, #e84e8a);
-      box-shadow: 0 8px 24px rgba(232, 78, 138, .25);
+      box-shadow: 0 8px 24px rgba(232,78,138,.25);
       transition: transform .2s, filter .2s;
     }
+
     button:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    #error { min-height: 24px; color: #ff9dbd; margin: 8px 0 0; }
+
+    #error {
+      min-height: 24px;
+      color: #ff9dbd;
+      margin: 8px 0 0;
+    }
+
+    /* الألعاب النارية */
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 260px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
     header {
-      position: sticky; top: 0; z-index: 5; display: flex; justify-content: center;
-      gap: 18px; flex-wrap: wrap; padding: 14px 18px;
-      background: rgba(18, 7, 16, .82); border-bottom: 1px solid rgba(255,118,170,.22);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: rgba(18,7,16,.82);
+      border-bottom: 1px solid rgba(255,118,170,.22);
       backdrop-filter: blur(12px);
     }
-    header a { color: #ffd1e2; text-decoration: none; font-size: 14px; }
-    main { width: min(100% - 32px, 920px); margin: auto; }
+
+    header a {
+      color: #ffd1e2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    main {
+      width: min(100% - 32px, 920px);
+      margin: auto;
+    }
+
     section { padding: 76px 0; text-align: center; }
-    .eyebrow { color: var(--gold); letter-spacing: 2px; font-size: 13px; }
-    .hero { min-height: 76vh; display: flex; flex-direction: column; justify-content: center; }
-    .hero h1 { font-size: clamp(42px, 9vw, 82px); margin: 15px 0; }
-    .hero .sub { font-size: clamp(18px, 3vw, 24px); line-height: 1.8; color: #ffe0eb; }
-    .divider { width: 110px; height: 2px; margin: 24px auto; background: linear-gradient(90deg, transparent, var(--pink), transparent); }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 76vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px,9vw,82px);
+      margin: 15px 0;
+    }
+
+    .hero .sub {
+      font-size: clamp(18px,3vw,24px);
+      line-height: 1.8;
+      color: #ffe0eb;
+    }
+
+    .divider {
+      width: 110px;
+      height: 2px;
+      margin: 24px auto;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    }
+
     .card {
-      border: 1px solid rgba(255, 118, 170, .3); border-radius: 26px;
-      background: rgba(35, 13, 28, .72); padding: clamp(24px, 5vw, 42px);
+      border: 1px solid rgba(255,118,170,.3);
+      border-radius: 26px;
+      background: rgba(35,13,28,.72);
+      padding: clamp(24px,5vw,42px);
       box-shadow: 0 18px 55px rgba(0,0,0,.2);
     }
-    .date { color: var(--gold); font-size: clamp(30px, 7vw, 52px); direction: ltr; }
-    .story p, .love p { font-size: clamp(17px, 3vw, 20px); line-height: 2.15; color: #ffe6ef; }
+
+    .date {
+      color: var(--gold);
+      font-size: clamp(30px,7vw,52px);
+      direction: ltr;
+    }
+
+    .story p, .love p {
+      font-size: clamp(17px,3vw,20px);
+      line-height: 2.15;
+      color: #ffe6ef;
+    }
+
     .gallery {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-top: 28px;
     }
+
     .gallery figure {
-      margin: 0; padding: 9px 9px 18px; background: #fff0f4; color: #632342;
-      border-radius: 8px; transform: rotate(-2deg); box-shadow: 0 12px 28px #0006;
+      margin: 0;
+      padding: 9px 9px 18px;
+      background: #fff0f4;
+      color: #632342;
+      border-radius: 8px;
+      transform: rotate(-2deg);
+      box-shadow: 0 12px 28px #0006;
     }
-    .gallery figure:nth-child(2) { transform: rotate(2deg) translateY(16px); }
+
+    .gallery figure:nth-child(2) {
+      transform: rotate(2deg) translateY(16px);
+    }
+
     .gallery figure:nth-child(3) { transform: rotate(-1deg); }
-    .gallery img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; }
-    .gallery figcaption { padding-top: 10px; font-family: Georgia, serif; font-style: italic; }
-    .love { margin-top: 52px; }
-    .love .signature { color: var(--pink); font-size: 22px; margin-top: 25px; }
-    .music {
-      position: fixed; z-index: 8; bottom: 14px; left: 14px; display: flex; align-items: center;
-      gap: 10px; padding: 10px 14px; border-radius: 999px;
-      background: rgba(25, 9, 20, .9); border: 1px solid rgba(255,118,170,.45);
-      color: #ffd9e7; font-size: 13px;
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 4px;
     }
+
+    .gallery figcaption {
+      padding-top: 10px;
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .love { margin-top: 52px; }
+
+    .love .signature {
+      color: var(--pink);
+      font-size: 22px;
+      margin-top: 25px;
+    }
+
+    .music {
+      position: fixed;
+      z-index: 8;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(25,9,20,.9);
+      border: 1px solid rgba(255,118,170,.45);
+      color: #ffd9e7;
+      font-size: 13px;
+    }
+
     .music button { padding: 8px 12px; font-size: 13px; }
-    footer { text-align: center; padding: 30px 16px 90px; color: #e9a9c3; }
-    .heart { display: inline-block; animation: beat 1.4s infinite; color: var(--pink); }
-    @keyframes beat { 50% { transform: scale(1.22); } }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 90px;
+      color: #ffe0eb;
+      line-height: 2.2;
+    }
+
+    .heart {
+      display: inline-block;
+      animation: beat 1.4s infinite;
+      color: var(--pink);
+    }
+
+    @keyframes beat {
+      50% { transform: scale(1.22); }
+    }
+
     @media (max-width: 650px) {
       header { gap: 12px; }
       header a { font-size: 12px; }
-      .gallery { grid-template-columns: 1fr; width: min(78%, 310px); margin: 28px auto 0; gap: 24px; }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        width: min(78%,310px);
+        margin: 28px auto 0;
+        gap: 24px;
+      }
+
       .gallery figure:nth-child(2) { transform: rotate(2deg); }
       section { padding: 56px 0; }
-      .music { left: 50%; transform: translateX(-50%); width: max-content; }
+
+      .music {
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+      }
     }
   </style>
 </head>
+
 <body>
+
+  <!-- شاشة كلمة السر -->
   <div class="gate" id="gate">
     <div class="gate-card">
       <div class="lock">🔐</div>
       <h1 class="script">To My Fatomty <span class="heart">♥</span></h1>
       <p>الهدية دي ليكي إنتِ وبس يا فطومتي<br>اكتبي كلمة السر يا قلبي</p>
+
       <form id="unlockForm">
-        <input id="password" type="password" inputmode="numeric" placeholder="كلمة السر..." autocomplete="off" aria-label="كلمة السر">
+        <input
+          id="password"
+          type="password"
+          inputmode="numeric"
+          placeholder="كلمة السر..."
+          autocomplete="off"
+          aria-label="كلمة السر"
+        >
         <button type="submit">افتحي هديتك ❤️</button>
       </form>
+
       <div id="error" aria-live="polite"></div>
     </div>
   </div>
 
+  <!-- الموقع -->
   <div id="site" class="hidden">
+
+    <canvas id="fireworks"></canvas>
+
     <header>
       <a href="#newyear">🎆 رأس السنة</a>
       <a href="#date">❤️ حكايتنا</a>
@@ -140,10 +342,14 @@
     </header>
 
     <main>
+
       <section class="hero" id="newyear">
         <div class="eyebrow">A NEW YEAR · A NEW CHAPTER</div>
         <h1 class="script">Happy New Year <span class="heart">♥</span></h1>
-        <p class="sub">كل سنة وإنتِ طيبة يا فطومتي<br>يا رب السنة الجديدة تكون مليانة فرحة وراحة لقلبك</p>
+        <p class="sub">
+          كل سنة وإنتِ طيبة يا فطومتي<br>
+          يا رب السنة الجديدة تكون مليانة فرحة وراحة لقلبك
+        </p>
         <div class="divider"></div>
         <p>سنة جديدة، وأمنياتي ليكي كتير وحلوة قد طيبة قلبك ✨</p>
       </section>
@@ -154,52 +360,96 @@
           <h2>وفي يوم بقى ليه حكاية خاصة...</h2>
           <div class="date">22 · 01 · 2026</div>
           <div class="divider"></div>
-          <p>اليوم ده مش يوم عادي بالنسبالي؛ ده اليوم اللي خدت فيه خطوة وقلتلك على إحساسي، وعشان كده هيفضل تاريخ مميز في ذاكرتي ❤️</p>
+          <p>
+            اليوم ده مش يوم عادي بالنسبالي؛ ده اليوم اللي خدت فيه خطوة
+            وقلتلك على إحساسي، وعشان كده هيفضل تاريخ مميز في ذاكرتي ❤️
+          </p>
         </div>
       </section>
 
       <section id="photos">
         <div class="eyebrow">MY FAVORITE MEMORIES</div>
-        <h2 class="script" style="font-size:clamp(30px,6vw,46px)">A little photo album</h2>
+
+        <h2 class="script" style="font-size:clamp(30px,6vw,46px)">
+          A little photo album
+        </h2>
+
         <div class="gallery">
-          <figure><img src="photo-1.jpeg" alt="صورة من صور فطومتي"><figcaption>Beautiful you ♥</figcaption></figure>
-          <figure><img src="photo-2.jpeg" alt="صورة من صور فطومتي"><figcaption>My favorite smile ♥</figcaption></figure>
-          <figure><img src="photo-3.jpeg" alt="صورة من صور فطومتي"><figcaption>Always special ♥</figcaption></figure>
+          <figure>
+            <img src="photo-1.jpeg" alt="صورة من صور فطومتي">
+            <figcaption>Beautiful you ♥</figcaption>
+          </figure>
+
+          <figure>
+            <img src="photo-2.jpeg" alt="صورة من صور فطومتي">
+            <figcaption>My favorite smile ♥</figcaption>
+          </figure>
+
+          <figure>
+            <img src="photo-3.jpeg" alt="صورة من صور فطومتي">
+            <figcaption>Always special ♥</figcaption>
+          </figure>
         </div>
 
         <div class="card love" id="message">
           <div class="eyebrow">A MESSAGE FROM MY HEART</div>
           <h2>فطومتي ❤️</h2>
-          <p>أنا مش دايمًا بعرف أقول الكلام اللي جوايا بالطريقة الصح، بس حبيت أعملك الحاجة الصغيرة دي عشان أقولك إنك شخص غالي عندي، وإن وجودك بيفرق معايا.</p>
-          <p>بتمنالك سنة جديدة تكون أحنّ عليكي، وتحققي فيها كل اللي نفسك فيه، وتفضلي دايمًا مبسوطة ومرتاحة. ويا رب كل أيامك الجاية يكون فيها حاجات تفرّح قلبك.</p>
-          <p>مش عارف السنة الجديدة شايلة إيه، بس أتمنى تكون مليانة لحظات حلوة وذكريات نحب نفتكرها.</p>
-          <div class="signature script">كل سنة وإنتِ طيبة يا فطومتي <span class="heart">♥</span></div>
+
+          <p>
+            أنا مش دايمًا بعرف أقول الكلام اللي جوايا بالطريقة الصح،
+            بس حبيت أعملك الحاجة الصغيرة دي عشان أقولك إنك شخص غالي عندي،
+            وإن وجودك بيفرق معايا.
+          </p>
+
+          <p>
+            بتمنالك سنة جديدة تكون أحنّ عليكي، وتحققي فيها كل اللي نفسك فيه،
+            وتفضلي دايمًا مبسوطة ومرتاحة. ويا رب كل أيامك الجاية يكون فيها
+            حاجات تفرّح قلبك.
+          </p>
+
+          <p>
+            مش عارف السنة الجديدة شايلة إيه، بس أتمنى تكون مليانة لحظات
+            حلوة وذكريات نحب نفتكرها.
+          </p>
+
+          <div class="signature script">
+            كل سنة وإنتِ طيبة يا فطومتي <span class="heart">♥</span>
+          </div>
         </div>
       </section>
+
     </main>
 
+    <!-- الأغنية -->
     <div class="music">
       <span>🎵 أغنيتنا</span>
-      <button id="musicToggle" type="button">إيقاف مؤقت</button>
+      <button id="musicToggle" type="button">تشغيل الأغنية</button>
     </div>
+
     <audio id="song" preload="auto" loop>
-      <source src="our-song.mp3" type="audio/mpeg">
+      <source src="05._Hobboh_Ganna.mp3" type="audio/mpeg">
     </audio>
-    <footer style="text-align:center; padding:30px 20px 90px; color:#ffe0eb; line-height:2.2;">
-  <h3 style="color:#f4d39a;">دعوة من قلبي يا قلبي ❤️</h3>
-  <p style="max-width:650px; margin:auto;">
-    اللهم في هذه السنة الجديدة، احفظها بعينك التي لا تنام،
-    وأسعد قلبها، وحقق لها ما تتمنى، واكتب لها الخير في كل خطوة،
-    وابعد عنها كل حزن وتعب، واجعل أيامها مليئة بالفرح والطمأنينة.
-    اللهم إني أستودعك قلبًا أحبه، فاحفظه من كل سوء. ❤️
-  </p>
-  <div style="margin-top:20px;">Made with love ♥</div>
+
+    <!-- الدعاء -->
+    <footer>
+      <h3 style="color:#f4d39a;">دعوة من قلبي ليكي ❤️</h3>
+
+      <p style="max-width:650px; margin:auto;">
+        اللهم في هذه السنة الجديدة، احفظها بعينك التي لا تنام،
+        وأسعد قلبها، وحقق لها ما تتمنى، واكتب لها الخير في كل خطوة،
+        وابعد عنها كل حزن وتعب، واجعل أيامها مليئة بالفرح والطمأنينة.
+        اللهم إني أستودعك قلبًا أحبه، فاحفظه من كل سوء. ❤️
+      </p>
+
+      <div style="margin-top:20px;">Made with love ♥</div>
     </footer>
+
   </div>
 
   <script>
-    // كلمة السر المطلوبة: 18/9/2011
+    // كلمة السر
     const PASSWORD = "18/9/2011";
+
     const gate = document.getElementById("gate");
     const site = document.getElementById("site");
     const form = document.getElementById("unlockForm");
@@ -208,19 +458,113 @@
     const song = document.getElementById("song");
     const musicToggle = document.getElementById("musicToggle");
 
+    // الألعاب النارية
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let fireworksStarted = false;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = 260 * ratio;
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function burst() {
+      const width = window.innerWidth;
+      const x = Math.random() * width;
+      const y = 35 + Math.random() * 150;
+
+      const colors = [
+        "#ff76aa",
+        "#f4d39a",
+        "#ffffff",
+        "#ff4d8d",
+        "#ffc1d9"
+      ];
+
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4;
+
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, window.innerWidth, 260);
+
+      particles = particles.filter(p => p.life > 0);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.life -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworks() {
+      if (fireworksStarted) return;
+
+      fireworksStarted = true;
+      resizeCanvas();
+
+      burst();
+      setInterval(burst, 5000);
+
+      animateFireworks();
+    }
+
+    // فتح الموقع بعد كلمة السر
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const entered = input.value.trim().replaceAll("-", "/").replaceAll(".", "/");
+
+      const entered = input.value.trim()
+        .replaceAll("-", "/")
+        .replaceAll(".", "/");
+
       if (entered !== PASSWORD) {
         error.textContent = "مش هي دي كلمة السر، جربي تاني ❤️";
         input.focus();
         return;
       }
+
       error.textContent = "";
+
       gate.classList.add("hidden");
       site.classList.remove("hidden");
-      startFireworks();
+
       window.scrollTo(0, 0);
+
+      // تشغيل الألعاب النارية
+      startFireworks();
+
+      // محاولة تشغيل الأغنية
       try {
         await song.play();
         musicToggle.textContent = "إيقاف مؤقت";
@@ -229,15 +573,22 @@
       }
     });
 
+    // زر تشغيل وإيقاف الأغنية
     musicToggle.addEventListener("click", async () => {
       if (song.paused) {
-        try { await song.play(); musicToggle.textContent = "إيقاف مؤقت"; }
-        catch (e) { musicToggle.textContent = "اضغطي للتشغيل"; }
+        try {
+          await song.play();
+          musicToggle.textContent = "إيقاف مؤقت";
+        } catch (e) {
+          musicToggle.textContent = "حاول التشغيل تاني";
+        }
       } else {
         song.pause();
         musicToggle.textContent = "تشغيل الأغنية";
       }
     });
+
   </script>
+
 </body>
 </html>
